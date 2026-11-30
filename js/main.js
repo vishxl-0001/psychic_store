@@ -79,19 +79,34 @@ function initMobileDrawer() {
 
   if (!toggleBtn || !drawer) return;
 
-  toggleBtn.addEventListener('click', () => {
-    drawer.classList.toggle('active');
-    const isOpen = drawer.classList.contains('active');
-    toggleBtn.innerHTML = isOpen 
-      ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>'
-      : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
-  });
+  function toggleMenu(open) {
+    const shouldOpen = typeof open === 'boolean' ? open : !drawer.classList.contains('active');
+    if (shouldOpen) {
+      drawer.classList.add('active');
+      toggleBtn.classList.add('is-active');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    } else {
+      drawer.classList.remove('active');
+      toggleBtn.classList.remove('is-active');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  }
+
+  toggleBtn.addEventListener('click', () => toggleMenu());
 
   links.forEach(l => {
     l.addEventListener('click', () => {
-      drawer.classList.remove('active');
-      toggleBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+      toggleMenu(false);
     });
+  });
+
+  // Close when clicking outside drawer
+  document.addEventListener('click', (e) => {
+    if (drawer.classList.contains('active') && !drawer.contains(e.target) && !toggleBtn.contains(e.target)) {
+      toggleMenu(false);
+    }
   });
 }
 

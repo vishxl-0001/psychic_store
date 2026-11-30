@@ -284,13 +284,64 @@ header.site-header {
   transform: translateY(-1px);
 }
 
+/* Premium 3-Lines Hamburger Menu Button */
 .btn-mobile-menu {
-  background: none;
-  border: none;
-  color: var(--text-primary);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border-glass);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   display: flex;
-  padding: 0.5rem;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  padding: 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 101;
+}
+
+.btn-mobile-menu:hover, .btn-mobile-menu:active {
+  border-color: var(--sacred-gold);
+  background: rgba(26, 40, 68, 0.95);
+  box-shadow: 0 0 15px var(--sacred-gold-glow);
+}
+
+.hamburger-box {
+  width: 22px;
+  height: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.hamburger-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--sacred-gold);
+  border-radius: 4px;
+  transition: all 0.35s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  transform-origin: center;
+}
+
+/* 3-Lines transformation into smooth X when open */
+.btn-mobile-menu.is-active .hamburger-line.line-1 {
+  transform: translateY(7px) rotate(45deg);
+  background: #f8fafc;
+}
+
+.btn-mobile-menu.is-active .hamburger-line.line-2 {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.btn-mobile-menu.is-active .hamburger-line.line-3 {
+  transform: translateY(-7px) rotate(-45deg);
+  background: #f8fafc;
 }
 
 @media (min-width: 1180px) {

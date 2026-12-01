@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLightbox();
   initConsultationAssistant();
   initScrollAnimations();
+  initDeveloperCardModal();
 });
 
 // 1. Subtle Celestial & Sea Sparkles Canvas
@@ -248,5 +249,39 @@ function initScrollAnimations() {
     el.style.transform = 'translateY(24px)';
     el.style.transition = `all 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${index % 4 * 0.1}s`;
     observer.observe(el);
+  });
+}
+
+// 8. Developer Profile Card Modal
+function initDeveloperCardModal() {
+  const openBtn = document.getElementById('openDevCardBtn');
+  const closeBtn = document.getElementById('closeDevCardBtn');
+  const modal = document.getElementById('devProfileModal');
+
+  if (!openBtn || !closeBtn || !modal) return;
+
+  const openModal = () => {
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = () => {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closeModal();
+    }
   });
 }

@@ -22,13 +22,6 @@
 </head>
 <body>
 
-  <!-- Ambient Light Blurs -->
-  <div class="ambient-glow-yemaya" aria-hidden="true"></div>
-  <div class="ambient-glow-obatala" aria-hidden="true"></div>
-
-  <!-- Subtle Mystic Canvas Particles -->
-  <canvas id="mysticCanvas" aria-hidden="true"></canvas>
-
   <!-- Sticky Top Header -->
   <header class="site-header">
     <div class="nav-container">
@@ -165,10 +158,18 @@
         </div>
       </div>
     </div>
+
+    <!-- Ocean Wave Divider (Hero -> Sobre Nosotros) -->
+    <div class="hero-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path d="M0,48 C240,92 480,10 720,48 C960,86 1200,14 1440,52 L1440,90 L0,90 Z" fill="rgba(184, 221, 245, 0.45)"></path>
+        <path d="M0,62 C320,24 640,94 960,54 C1180,26 1340,68 1440,60 L1440,90 L0,90 Z" fill="#FFFFFF"></path>
+      </svg>
+    </div>
   </section>
 
   <!-- Section: Sobre Nuestra Casa / Identidad -->
-  <section id="sobre-nosotros" class="section-wrapper" style="background: linear-gradient(180deg, rgba(8, 30, 64, 0.48) 0%, rgba(12, 46, 94, 0.28) 100%);">
+  <section id="sobre-nosotros" class="section-wrapper" style="background: #FFFFFF;">
     <div class="section-container">
       <div class="about-grid">
         <div class="about-mosaic">
@@ -236,7 +237,15 @@
   </section>
 
   <!-- Section: Servicios Espirituales & Consultas -->
-  <section id="servicios" class="section-wrapper">
+  <!-- Wave Transition: White -> Pale Blue -->
+  <div class="section-wave-top" style="background: #FFFFFF;" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,20 C360,62 720,-8 1080,32 C1260,50 1380,28 1440,18 L1440,60 L0,60 Z" fill="#EDF7FF"></path>
+    </svg>
+  </div>
+
+  <!-- Section: Servicios Espirituales y Consultas -->
+  <section id="servicios" class="section-wrapper" style="background: #EDF7FF;">
     <div class="section-container">
       <div class="section-head">
         <span class="section-tag">ORIENTACIÓN & TRABAJOS</span>
@@ -358,8 +367,15 @@
     </div>
   </section>
 
+  <!-- Wave Transition: Pale Blue -> White -->
+  <div class="section-wave-top" style="background: #EDF7FF;" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,36 C320,-4 680,62 1040,22 C1240,0 1360,34 1440,26 L1440,60 L0,60 Z" fill="#FFFFFF"></path>
+    </svg>
+  </div>
+
   <!-- Section: Colección de Artículos Religiosos (Galeria Interactiva Filtrable) -->
-  <section id="galeria" class="section-wrapper" style="background: linear-gradient(180deg, rgba(7, 26, 56, 0.62) 0%, rgba(11, 42, 86, 0.42) 100%);">
+  <section id="galeria" class="section-wrapper" style="background: #FFFFFF;">
     <div class="section-container">
       <div class="section-head">
         <span class="section-tag">CATÁLOGO REAL EN TIENDA</span>
@@ -653,8 +669,15 @@
     </div>
   </section>
 
+  <!-- Wave Transition: White -> Pale Blue -->
+  <div class="section-wave-top" style="background: #FFFFFF;" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,24 C360,60 720,-6 1080,30 C1260,48 1380,24 1440,16 L1440,60 L0,60 Z" fill="#EDF7FF"></path>
+    </svg>
+  </div>
+
   <!-- Section: Reseñas Reales de Clientes (Todas 5 Estrellas) -->
-  <section id="resenas" class="section-wrapper" style="background: linear-gradient(180deg, rgba(6, 22, 48, 0.72) 0%, rgba(10, 38, 78, 0.52) 100%);">
+  <section id="resenas" class="section-wrapper" style="background: #EDF7FF;">
     <div class="section-container">
       <div class="section-head">
         <span class="section-tag">TESTIMONIOS EN GOOGLE MAPS</span>
@@ -833,7 +856,15 @@
   </section>
 
   <!-- Section: Asistente WhatsApp Interactivo & Datos de Visita -->
-  <section id="contacto" class="section-wrapper">
+  <!-- Wave Transition: Pale Blue -> White -->
+  <div class="section-wave-top" style="background: #EDF7FF;" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,34 C320,-2 680,58 1040,20 C1240,2 1360,34 1440,24 L1440,60 L0,60 Z" fill="#FFFFFF"></path>
+    </svg>
+  </div>
+
+  <!-- Section: Contacto, Horarios, Mapa y Asistente WhatsApp -->
+  <section id="contacto" class="section-wrapper" style="background: #FFFFFF;">
     <div class="section-container">
       <div class="section-head">
         <span class="section-tag">ESTAMOS CERCA DE TI</span>

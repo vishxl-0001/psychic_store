@@ -155,46 +155,46 @@ function initFloatingOceanDecor() {
 
   const sectionConfigs = {
     'inicio': [
-      { id: 'motif-star', x: '6%', y: '18%', size: 15, op: 0.55, anim: 'decorTwinkle', dur: 5.5, delay: 0.2 },
-      { id: 'motif-star', x: '44%', y: '14%', size: 13, op: 0.45, anim: 'decorTwinkle', dur: 6.4, delay: 1.4 },
-      { id: 'motif-bubble', x: '8%', y: '72%', size: 18, op: 0.45, anim: 'bubbleRise', dur: 8.5, delay: 0.5 },
-      { id: 'motif-bubble', x: '89%', y: '76%', size: 14, op: 0.5, anim: 'bubbleRise', dur: 7.2, delay: 2.0 },
-      { id: 'motif-feather', x: '93%', y: '16%', size: 22, op: 0.42, anim: 'decorFloatA', dur: 9.8, delay: 0.8 },
-      { id: 'motif-pearl', x: '47%', y: '86%', size: 11, op: 0.6, anim: 'decorFloatB', dur: 7.6, delay: 1.1 },
-      { id: 'motif-diamond', x: '3%', y: '44%', size: 12, op: 0.48, anim: 'decorTwinkle', dur: 5.2, delay: 2.3 }
+      { id: 'motif-star', x: '6%', y: '18%', size: 16, op: 0.6, anim: 'decorTwinkle', dur: 3.6, delay: 0.1 },
+      { id: 'motif-star', x: '44%', y: '14%', size: 14, op: 0.52, anim: 'decorTwinkle', dur: 4.2, delay: 0.8 },
+      { id: 'motif-bubble', x: '8%', y: '72%', size: 18, op: 0.5, anim: 'bubbleRise', dur: 5.2, delay: 0.3 },
+      { id: 'motif-droplet', x: '89%', y: '74%', size: 16, op: 0.55, anim: 'bubbleRise', dur: 4.8, delay: 1.1 },
+      { id: 'motif-feather', x: '93%', y: '16%', size: 22, op: 0.48, anim: 'decorFloatA', dur: 5.8, delay: 0.4 },
+      { id: 'motif-crown', x: '47%', y: '86%', size: 18, op: 0.52, anim: 'decorFloatB', dur: 5.0, delay: 0.7 },
+      { id: 'motif-diamond', x: '3%', y: '44%', size: 13, op: 0.55, anim: 'decorTwinkle', dur: 3.4, delay: 1.2 }
     ],
     'sobre-nosotros': [
-      { id: 'motif-pearl', x: '3%', y: '16%', size: 12, op: 0.58, anim: 'decorFloatA', dur: 8.0, delay: 0.3 },
-      { id: 'motif-star', x: '94%', y: '14%', size: 16, op: 0.52, anim: 'decorTwinkle', dur: 6.2, delay: 1.0 },
-      { id: 'motif-feather', x: '92%', y: '84%', size: 20, op: 0.38, anim: 'decorFloatB', dur: 10.5, delay: 0.6 },
-      { id: 'motif-diamond', x: '5%', y: '86%', size: 11, op: 0.45, anim: 'decorTwinkle', dur: 5.8, delay: 1.9 },
-      { id: 'motif-wave', x: '48%', y: '6%', size: 22, op: 0.32, anim: 'decorFloatA', dur: 9.0, delay: 0.4 }
+      { id: 'motif-pearl', x: '3%', y: '16%', size: 13, op: 0.62, anim: 'decorFloatA', dur: 5.0, delay: 0.2 },
+      { id: 'motif-crown', x: '94%', y: '14%', size: 20, op: 0.5, anim: 'decorFloatB', dur: 5.4, delay: 0.6 },
+      { id: 'motif-feather', x: '92%', y: '84%', size: 21, op: 0.45, anim: 'decorFloatB', dur: 6.2, delay: 0.4 },
+      { id: 'motif-diamond', x: '5%', y: '86%', size: 12, op: 0.52, anim: 'decorTwinkle', dur: 3.8, delay: 1.0 },
+      { id: 'motif-wave', x: '48%', y: '6%', size: 22, op: 0.4, anim: 'decorFloatA', dur: 5.6, delay: 0.3 }
     ],
     'servicios': [
-      { id: 'motif-star', x: '4%', y: '12%', size: 14, op: 0.55, anim: 'decorTwinkle', dur: 5.6, delay: 0.4 },
-      { id: 'motif-bubble', x: '95%', y: '22%', size: 16, op: 0.45, anim: 'bubbleRise', dur: 8.2, delay: 1.2 },
-      { id: 'motif-diamond', x: '33%', y: '48%', size: 10, op: 0.42, anim: 'decorTwinkle', dur: 6.0, delay: 2.1 },
-      { id: 'motif-orb', x: '66%', y: '52%', size: 12, op: 0.55, anim: 'decorFloatB', dur: 7.5, delay: 0.9 },
-      { id: 'motif-shell', x: '3%', y: '88%', size: 20, op: 0.44, anim: 'decorFloatA', dur: 10.2, delay: 1.5 },
-      { id: 'motif-pearl', x: '93%', y: '86%', size: 11, op: 0.52, anim: 'decorFloatB', dur: 8.8, delay: 0.2 }
+      { id: 'motif-star', x: '4%', y: '12%', size: 15, op: 0.6, anim: 'decorTwinkle', dur: 3.5, delay: 0.2 },
+      { id: 'motif-droplet', x: '95%', y: '22%', size: 17, op: 0.5, anim: 'bubbleRise', dur: 5.0, delay: 0.7 },
+      { id: 'motif-diamond', x: '33%', y: '48%', size: 11, op: 0.48, anim: 'decorTwinkle', dur: 3.9, delay: 1.1 },
+      { id: 'motif-orb', x: '66%', y: '52%', size: 13, op: 0.6, anim: 'decorFloatB', dur: 4.8, delay: 0.5 },
+      { id: 'motif-spiral-shell', x: '3%', y: '88%', size: 21, op: 0.5, anim: 'decorFloatA', dur: 6.0, delay: 0.9 },
+      { id: 'motif-pearl', x: '93%', y: '86%', size: 12, op: 0.58, anim: 'decorFloatB', dur: 5.2, delay: 0.2 }
     ],
     'galeria': [
-      { id: 'motif-diamond', x: '4%', y: '10%', size: 13, op: 0.48, anim: 'decorTwinkle', dur: 5.4, delay: 0.7 },
-      { id: 'motif-wave', x: '93%', y: '12%', size: 22, op: 0.35, anim: 'decorFloatA', dur: 9.6, delay: 0.3 },
-      { id: 'motif-pearl', x: '2.5%', y: '64%', size: 10, op: 0.55, anim: 'decorFloatB', dur: 7.4, delay: 1.6 },
-      { id: 'motif-star', x: '95%', y: '78%', size: 15, op: 0.5, anim: 'decorTwinkle', dur: 6.3, delay: 2.2 }
+      { id: 'motif-diamond', x: '4%', y: '10%', size: 14, op: 0.55, anim: 'decorTwinkle', dur: 3.6, delay: 0.4 },
+      { id: 'motif-wave', x: '93%', y: '12%', size: 22, op: 0.42, anim: 'decorFloatA', dur: 5.8, delay: 0.2 },
+      { id: 'motif-spiral-shell', x: '2.5%', y: '64%', size: 18, op: 0.55, anim: 'decorFloatB', dur: 5.0, delay: 0.9 },
+      { id: 'motif-star', x: '95%', y: '78%', size: 16, op: 0.56, anim: 'decorTwinkle', dur: 4.0, delay: 1.2 }
     ],
     'resenas': [
-      { id: 'motif-star', x: '18%', y: '10%', size: 15, op: 0.6, anim: 'decorTwinkle', dur: 5.2, delay: 0.3 },
-      { id: 'motif-star', x: '80%', y: '12%', size: 14, op: 0.55, anim: 'decorTwinkle', dur: 6.1, delay: 1.5 },
-      { id: 'motif-feather', x: '4%', y: '20%', size: 20, op: 0.38, anim: 'decorFloatA', dur: 11.0, delay: 0.8 },
-      { id: 'motif-bubble', x: '94%', y: '84%', size: 16, op: 0.42, anim: 'bubbleRise', dur: 8.6, delay: 1.1 }
+      { id: 'motif-star', x: '18%', y: '10%', size: 16, op: 0.65, anim: 'decorTwinkle', dur: 3.4, delay: 0.2 },
+      { id: 'motif-crown', x: '80%', y: '12%', size: 18, op: 0.52, anim: 'decorFloatA', dur: 5.2, delay: 0.8 },
+      { id: 'motif-feather', x: '4%', y: '20%', size: 21, op: 0.44, anim: 'decorFloatA', dur: 6.4, delay: 0.5 },
+      { id: 'motif-bubble', x: '94%', y: '84%', size: 17, op: 0.48, anim: 'bubbleRise', dur: 5.4, delay: 0.7 }
     ],
     'contacto': [
-      { id: 'motif-bubble', x: '4%', y: '18%', size: 17, op: 0.44, anim: 'bubbleRise', dur: 8.4, delay: 0.4 },
-      { id: 'motif-star', x: '93%', y: '16%', size: 15, op: 0.52, anim: 'decorTwinkle', dur: 5.7, delay: 1.3 },
-      { id: 'motif-pearl', x: '6%', y: '84%', size: 12, op: 0.58, anim: 'decorFloatB', dur: 7.8, delay: 0.9 },
-      { id: 'motif-shell', x: '92%', y: '82%', size: 20, op: 0.42, anim: 'decorFloatA', dur: 9.5, delay: 1.8 }
+      { id: 'motif-droplet', x: '4%', y: '18%', size: 17, op: 0.5, anim: 'bubbleRise', dur: 5.2, delay: 0.3 },
+      { id: 'motif-star', x: '93%', y: '16%', size: 16, op: 0.58, anim: 'decorTwinkle', dur: 3.7, delay: 0.8 },
+      { id: 'motif-pearl', x: '6%', y: '84%', size: 13, op: 0.62, anim: 'decorFloatB', dur: 4.8, delay: 0.5 },
+      { id: 'motif-shell', x: '92%', y: '82%', size: 21, op: 0.48, anim: 'decorFloatA', dur: 5.8, delay: 1.0 }
     ]
   };
 
@@ -366,7 +366,7 @@ function initScrollAnimations() {
 
   elements.forEach((el, index) => {
     el.classList.add('reveal-on-scroll');
-    el.style.transitionDelay = `${(index % 4) * 0.08}s`;
+    el.style.transitionDelay = `${(index % 4) * 0.04}s`;
     observer.observe(el);
     // Clear delay after reveal so hover transitions stay instant
     el.addEventListener('transitionend', () => {

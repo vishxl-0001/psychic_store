@@ -460,6 +460,86 @@ header.site-header {
   height: 48px;
 }
 
+/* Tiny Floating Seashells & Cute Transitions */
+.floating-shells-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.cute-shell {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  opacity: 0.65;
+  filter: drop-shadow(0 3px 8px rgba(21, 84, 160, 0.14));
+  animation: shellFloat 6.5s ease-in-out infinite alternate;
+}
+
+.cute-shell.shell-1 { top: 14%; left: 3%; width: 22px; height: 22px; animation-delay: 0s; }
+.cute-shell.shell-2 { top: 56%; left: 2.5%; width: 20px; height: 20px; animation-delay: 1.2s; }
+.cute-shell.shell-3 { top: 16%; right: 3%; width: 25px; height: 25px; animation-delay: 0.7s; }
+.cute-shell.shell-4 { bottom: 13%; left: 46%; width: 22px; height: 22px; animation-delay: 2.1s; }
+.cute-shell.shell-5 { bottom: 18%; right: 3.5%; width: 23px; height: 23px; animation-delay: 1.6s; }
+.cute-shell.shell-6 { top: 11%; left: 43%; width: 19px; height: 19px; animation-delay: 2.8s; opacity: 0.55; }
+
+@keyframes shellFloat {
+  0% {
+    transform: translateY(0px) translateX(0px) rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: translateY(-9px) translateX(4px) rotate(5deg) scale(1.05);
+  }
+  100% {
+    transform: translateY(-3px) translateX(-3px) rotate(10deg) scale(0.98);
+  }
+}
+
+@media (max-width: 640px) {
+  .cute-shell.shell-2,
+  .cute-shell.shell-4,
+  .cute-shell.shell-6 {
+    display: none;
+  }
+  .cute-shell {
+    width: 19px;
+    height: 19px;
+    opacity: 0.52;
+  }
+}
+
+/* Cute Bouncy Micro-Transitions */
+.tab-btn,
+.chip,
+.hero-badge,
+.floating-pill,
+.brand-emblem {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.tab-btn:hover,
+.chip:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.hero-badge:hover,
+.floating-pill:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.brand-wrapper:hover .brand-emblem {
+  transform: rotate(10deg) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cute-shell,
+  .floating-pill {
+    animation: none;
+  }
+}
+
 .hero-container {
   max-width: 1240px;
   margin: 0 auto;

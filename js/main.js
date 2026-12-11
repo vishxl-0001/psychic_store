@@ -232,23 +232,29 @@ function initConsultationAssistant() {
 
 // 7. Scroll Reveal Animations
 function initScrollAnimations() {
-  const elements = document.querySelectorAll('.service-card, .feature-box, .info-card, .video-card, .gallery-card, .wa-consultation-builder');
+  const elements = document.querySelectorAll(
+    '.section-head, .about-text-col, .mosaic-item, .service-card, .feature-box, .info-card, .video-card, .gallery-card, .reviews-scroller-wrapper, .wa-consultation-builder, .footer-container > div'
+  );
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0) scale(1)';
+        entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
   elements.forEach((el, index) => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(18px) scale(0.98)';
-    el.style.transition = `opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${(index % 4) * 0.07}s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) ${(index % 4) * 0.07}s`;
+    el.classList.add('reveal-on-scroll');
+    el.style.transitionDelay = `${(index % 4) * 0.08}s`;
     observer.observe(el);
+    // Clear delay after reveal so hover transitions stay instant
+    el.addEventListener('transitionend', () => {
+      if (el.classList.contains('is-visible')) {
+        el.style.transitionDelay = '0s';
+      }
+    }, { once: true });
   });
 }
 

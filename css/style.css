@@ -1,27 +1,27 @@
 :root {
-  /* Color Palette inspired by Yemayá (Ocean/Midnight Blue) and Obatalá (Purity White/Silver & Sacred Gold) */
-  --bg-deep: #080d19;
-  --bg-surface: #0f172a;
-  --bg-card: rgba(18, 28, 48, 0.72);
-  --bg-card-hover: rgba(26, 40, 68, 0.85);
-  --bg-glass: rgba(15, 23, 42, 0.65);
-  --border-glass: rgba(212, 175, 55, 0.22);
-  --border-glass-hover: rgba(212, 175, 55, 0.45);
+  /* Color Palette inspired by the Shop's Light Blue Theme (#788bac / #6081b7) & Obatalá Purity White */
+  --bg-deep: #e4effa;
+  --bg-surface: #d4e4f7;
+  --bg-card: rgba(255, 255, 255, 0.78);
+  --bg-card-hover: rgba(255, 255, 255, 0.94);
+  --bg-glass: rgba(235, 244, 253, 0.86);
+  --border-glass: rgba(96, 129, 183, 0.28);
+  --border-glass-hover: rgba(184, 134, 11, 0.5);
   
-  --yemaya-blue: #0284c7;
-  --yemaya-deep: #034f84;
-  --yemaya-glow: rgba(2, 132, 199, 0.35);
+  --yemaya-blue: #6081b7;
+  --yemaya-deep: #1e3a5f;
+  --yemaya-glow: rgba(96, 129, 183, 0.28);
   
-  --obatala-white: #f8fafc;
-  --obatala-silver: #e2e8f0;
+  --obatala-white: #0f2444;
+  --obatala-silver: #cbd5e1;
   
-  --sacred-gold: #d4af37;
-  --sacred-gold-light: #fef08a;
-  --sacred-gold-glow: rgba(212, 175, 55, 0.25);
+  --sacred-gold: #b8860b;
+  --sacred-gold-light: #d4af37;
+  --sacred-gold-glow: rgba(184, 134, 11, 0.22);
   
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-primary: #0f2444;
+  --text-secondary: #2c4263;
+  --text-muted: #4b6284;
   
   --whatsapp-green: #25d366;
   --whatsapp-glow: rgba(37, 211, 102, 0.4);
@@ -105,14 +105,14 @@ h1, h2, h3, .brand-title {
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #ffffff 0%, #fef08a 35%, #d4af37 70%, #aa841f 100%);
+  background: linear-gradient(135deg, #1e3a5f 0%, #8a6105 40%, #b8860b 75%, #6081b7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
 }
 
 .blue-gradient-text {
-  background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 50%, #0284c7 100%);
+  background: linear-gradient(135deg, #1e3a5f 0%, #3b6998 50%, #6081b7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -127,8 +127,8 @@ header.site-header {
   z-index: 100;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  background: rgba(8, 13, 25, 0.82);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  background: rgba(228, 239, 250, 0.88);
+  border-bottom: 1px solid rgba(96, 129, 183, 0.25);
   transition: all var(--transition-normal);
 }
 
@@ -286,7 +286,7 @@ header.site-header {
 
 /* Premium 3-Lines Hamburger Menu Button */
 .btn-mobile-menu {
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(255, 255, 255, 0.85);
   border: 1px solid var(--border-glass);
   width: 44px;
   height: 44px;
@@ -297,14 +297,14 @@ header.site-header {
   cursor: pointer;
   transition: all 0.3s var(--ease-smooth);
   padding: 0;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 15px rgba(30, 58, 95, 0.12);
   position: relative;
   z-index: 101;
 }
 
 .btn-mobile-menu:hover, .btn-mobile-menu:active {
   border-color: var(--sacred-gold);
-  background: rgba(26, 40, 68, 0.95);
+  background: rgba(255, 255, 255, 0.98);
   box-shadow: 0 0 15px var(--sacred-gold-glow);
 }
 
@@ -331,7 +331,7 @@ header.site-header {
 /* 3-Lines transformation into smooth X when open */
 .btn-mobile-menu.is-active .hamburger-line.line-1 {
   transform: translateY(7px) rotate(45deg);
-  background: #f8fafc;
+  background: var(--text-primary);
 }
 
 .btn-mobile-menu.is-active .hamburger-line.line-2 {
@@ -341,7 +341,7 @@ header.site-header {
 
 .btn-mobile-menu.is-active .hamburger-line.line-3 {
   transform: translateY(-7px) rotate(-45deg);
-  background: #f8fafc;
+  background: var(--text-primary);
 }
 
 @media (min-width: 1180px) {
@@ -358,7 +358,7 @@ header.site-header {
   width: 100%;
   max-height: calc(100vh - 60px);
   overflow-y: auto;
-  background: rgba(10, 16, 30, 0.98);
+  background: rgba(232, 242, 252, 0.98);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-glass);
   padding: 1.5rem 1.5rem 3rem 1.5rem;
@@ -547,8 +547,8 @@ header.site-header {
   position: relative;
   border-radius: 24px;
   padding: 10px;
-  background: linear-gradient(145deg, rgba(212, 175, 55, 0.25), rgba(2, 132, 199, 0.2), rgba(15, 23, 42, 0.8));
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 30px var(--sacred-gold-glow);
+  background: linear-gradient(145deg, rgba(184, 134, 11, 0.25), rgba(96, 129, 183, 0.3), rgba(255, 255, 255, 0.85));
+  box-shadow: 0 25px 60px rgba(30, 58, 95, 0.18), 0 0 30px var(--sacred-gold-glow);
   transform-style: preserve-3d;
   transition: transform 0.5s ease;
 }
@@ -576,7 +576,7 @@ header.site-header {
 /* Floating 2D Cute/Aesthetic Pills */
 .floating-pill {
   position: absolute;
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-glass);
@@ -585,7 +585,7 @@ header.site-header {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 25px rgba(30, 58, 95, 0.15);
   z-index: 3;
   animation: floatUpDown 4s ease-in-out infinite alternate;
 }
@@ -832,10 +832,10 @@ header.site-header {
   position: absolute;
   top: 12px;
   right: 12px;
-  background: rgba(8, 13, 25, 0.8);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border-glass);
-  color: var(--sacred-gold);
+  color: var(--yemaya-deep);
   font-size: 0.72rem;
   font-weight: 600;
   padding: 0.3rem 0.65rem;
@@ -909,11 +909,11 @@ header.site-header {
 }
 
 .tab-btn.active, .tab-btn:hover {
-  background: var(--sacred-gold);
-  color: #0b1120;
-  border-color: var(--sacred-gold);
+  background: var(--yemaya-blue);
+  color: #ffffff;
+  border-color: var(--yemaya-deep);
   font-weight: 600;
-  box-shadow: 0 0 15px var(--sacred-gold-glow);
+  box-shadow: 0 4px 14px var(--yemaya-glow);
 }
 
 /* Dynamic Gallery Grid */
@@ -959,7 +959,7 @@ header.site-header {
 }
 
 .gallery-card.fit-contain {
-  background: rgba(12, 18, 34, 0.96);
+  background: var(--bg-surface);
 }
 
 .gallery-card.fit-contain img {
@@ -989,13 +989,13 @@ header.site-header {
 .gallery-item-title {
   font-family: var(--font-serif);
   font-size: 0.95rem;
-  color: var(--obatala-white);
+  color: #ffffff;
   font-weight: 600;
 }
 
 .gallery-item-tag {
   font-size: 0.72rem;
-  color: var(--sacred-gold);
+  color: #fef08a;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -1296,11 +1296,11 @@ header.site-header {
 
 /* Interactive WhatsApp Consultation Assistant Form */
 .wa-consultation-builder {
-  background: linear-gradient(145deg, rgba(18, 28, 48, 0.9), rgba(10, 16, 30, 0.95));
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(226, 238, 252, 0.95));
   border: 1px solid var(--border-glass);
   border-radius: 24px;
   padding: 2rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 20px 50px rgba(30, 58, 95, 0.12);
   position: relative;
   overflow: hidden;
 }
@@ -1343,11 +1343,11 @@ header.site-header {
 
 .form-control {
   width: 100%;
-  background: rgba(8, 13, 25, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(96, 129, 183, 0.35);
   border-radius: 12px;
   padding: 0.85rem 1rem;
-  color: #fff;
+  color: var(--text-primary);
   font-family: inherit;
   font-size: 0.92rem;
   transition: all 0.25s ease;
@@ -1369,8 +1369,8 @@ header.site-header {
 .chip {
   padding: 0.45rem 0.9rem;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(96, 129, 183, 0.12);
+  border: 1px solid rgba(96, 129, 183, 0.3);
   color: var(--text-secondary);
   font-size: 0.82rem;
   cursor: pointer;
@@ -1379,11 +1379,11 @@ header.site-header {
 }
 
 .chip.selected {
-  background: rgba(2, 132, 199, 0.25);
-  border-color: #38bdf8;
+  background: #6081b7;
+  border-color: #1e3a5f;
   color: #ffffff;
   font-weight: 600;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+  box-shadow: 0 0 10px rgba(96, 129, 183, 0.35);
 }
 
 .btn-send-wa-custom {
@@ -1495,8 +1495,8 @@ header.site-header {
 
 /* Footer */
 footer.site-footer {
-  background: #050812;
-  border-top: 1px solid rgba(212, 175, 55, 0.15);
+  background: #cde0f5;
+  border-top: 1px solid rgba(96, 129, 183, 0.3);
   padding: 4rem 1.25rem 6rem 1.25rem;
   position: relative;
   z-index: 2;

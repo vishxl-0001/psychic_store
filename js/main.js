@@ -1,13 +1,15 @@
 // Santería Yemaya y Obatala - Premium Interactive Engine
 
 document.addEventListener('DOMContentLoaded', () => {
-  initMysticCanvas();
+  initFloatingOceanDecor();
   initMobileDrawer();
   initHeaderScroll();
+  initActiveNavTracking();
   initGalleryFilter();
   initLightbox();
   initConsultationAssistant();
   initScrollAnimations();
+  initOffscreenAnimationPause();
   initDeveloperCardModal();
 });
 
@@ -111,20 +113,132 @@ function initMobileDrawer() {
   });
 }
 
-// 3. Header Scroll
+// 3. Header Scroll & Active Nav Highlighting
 function initHeaderScroll() {
   const header = document.querySelector('.site-header');
   if (!header) return;
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      header.style.padding = '0.4rem 0';
-      header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.4)';
+  const onScroll = () => {
+    if (window.scrollY > 36) {
+      header.classList.add('scrolled');
     } else {
-      header.style.padding = '';
-      header.style.boxShadow = 'none';
+      header.classList.remove('scrolled');
     }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+function initActiveNavTracking() {
+  const navLinks = document.querySelectorAll('.desktop-nav .nav-link');
+  const sections = document.querySelectorAll('section[id]');
+  if (!navLinks.length || !sections.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+}
+
+// 3b. Global Floating Spiritual Ocean Decor (SVG Sprite)
+function initFloatingOceanDecor() {
+  const isMobile = window.innerWidth < 768;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const sectionConfigs = {
+    'inicio': [
+      { id: 'motif-star', x: '6%', y: '18%', size: 15, op: 0.55, anim: 'decorTwinkle', dur: 5.5, delay: 0.2 },
+      { id: 'motif-star', x: '44%', y: '14%', size: 13, op: 0.45, anim: 'decorTwinkle', dur: 6.4, delay: 1.4 },
+      { id: 'motif-bubble', x: '8%', y: '72%', size: 18, op: 0.45, anim: 'bubbleRise', dur: 8.5, delay: 0.5 },
+      { id: 'motif-bubble', x: '89%', y: '76%', size: 14, op: 0.5, anim: 'bubbleRise', dur: 7.2, delay: 2.0 },
+      { id: 'motif-feather', x: '93%', y: '16%', size: 22, op: 0.42, anim: 'decorFloatA', dur: 9.8, delay: 0.8 },
+      { id: 'motif-pearl', x: '47%', y: '86%', size: 11, op: 0.6, anim: 'decorFloatB', dur: 7.6, delay: 1.1 },
+      { id: 'motif-diamond', x: '3%', y: '44%', size: 12, op: 0.48, anim: 'decorTwinkle', dur: 5.2, delay: 2.3 }
+    ],
+    'sobre-nosotros': [
+      { id: 'motif-pearl', x: '3%', y: '16%', size: 12, op: 0.58, anim: 'decorFloatA', dur: 8.0, delay: 0.3 },
+      { id: 'motif-star', x: '94%', y: '14%', size: 16, op: 0.52, anim: 'decorTwinkle', dur: 6.2, delay: 1.0 },
+      { id: 'motif-feather', x: '92%', y: '84%', size: 20, op: 0.38, anim: 'decorFloatB', dur: 10.5, delay: 0.6 },
+      { id: 'motif-diamond', x: '5%', y: '86%', size: 11, op: 0.45, anim: 'decorTwinkle', dur: 5.8, delay: 1.9 },
+      { id: 'motif-wave', x: '48%', y: '6%', size: 22, op: 0.32, anim: 'decorFloatA', dur: 9.0, delay: 0.4 }
+    ],
+    'servicios': [
+      { id: 'motif-star', x: '4%', y: '12%', size: 14, op: 0.55, anim: 'decorTwinkle', dur: 5.6, delay: 0.4 },
+      { id: 'motif-bubble', x: '95%', y: '22%', size: 16, op: 0.45, anim: 'bubbleRise', dur: 8.2, delay: 1.2 },
+      { id: 'motif-diamond', x: '33%', y: '48%', size: 10, op: 0.42, anim: 'decorTwinkle', dur: 6.0, delay: 2.1 },
+      { id: 'motif-orb', x: '66%', y: '52%', size: 12, op: 0.55, anim: 'decorFloatB', dur: 7.5, delay: 0.9 },
+      { id: 'motif-shell', x: '3%', y: '88%', size: 20, op: 0.44, anim: 'decorFloatA', dur: 10.2, delay: 1.5 },
+      { id: 'motif-pearl', x: '93%', y: '86%', size: 11, op: 0.52, anim: 'decorFloatB', dur: 8.8, delay: 0.2 }
+    ],
+    'galeria': [
+      { id: 'motif-diamond', x: '4%', y: '10%', size: 13, op: 0.48, anim: 'decorTwinkle', dur: 5.4, delay: 0.7 },
+      { id: 'motif-wave', x: '93%', y: '12%', size: 22, op: 0.35, anim: 'decorFloatA', dur: 9.6, delay: 0.3 },
+      { id: 'motif-pearl', x: '2.5%', y: '64%', size: 10, op: 0.55, anim: 'decorFloatB', dur: 7.4, delay: 1.6 },
+      { id: 'motif-star', x: '95%', y: '78%', size: 15, op: 0.5, anim: 'decorTwinkle', dur: 6.3, delay: 2.2 }
+    ],
+    'resenas': [
+      { id: 'motif-star', x: '18%', y: '10%', size: 15, op: 0.6, anim: 'decorTwinkle', dur: 5.2, delay: 0.3 },
+      { id: 'motif-star', x: '80%', y: '12%', size: 14, op: 0.55, anim: 'decorTwinkle', dur: 6.1, delay: 1.5 },
+      { id: 'motif-feather', x: '4%', y: '20%', size: 20, op: 0.38, anim: 'decorFloatA', dur: 11.0, delay: 0.8 },
+      { id: 'motif-bubble', x: '94%', y: '84%', size: 16, op: 0.42, anim: 'bubbleRise', dur: 8.6, delay: 1.1 }
+    ],
+    'contacto': [
+      { id: 'motif-bubble', x: '4%', y: '18%', size: 17, op: 0.44, anim: 'bubbleRise', dur: 8.4, delay: 0.4 },
+      { id: 'motif-star', x: '93%', y: '16%', size: 15, op: 0.52, anim: 'decorTwinkle', dur: 5.7, delay: 1.3 },
+      { id: 'motif-pearl', x: '6%', y: '84%', size: 12, op: 0.58, anim: 'decorFloatB', dur: 7.8, delay: 0.9 },
+      { id: 'motif-shell', x: '92%', y: '82%', size: 20, op: 0.42, anim: 'decorFloatA', dur: 9.5, delay: 1.8 }
+    ]
+  };
+
+  Object.entries(sectionConfigs).forEach(([secId, items]) => {
+    const sec = document.getElementById(secId);
+    if (!sec) return;
+    const layer = document.createElement('div');
+    layer.className = 'ocean-decor-layer';
+    layer.setAttribute('aria-hidden', 'true');
+
+    const activeItems = isMobile ? items.slice(0, 3) : items;
+    activeItems.forEach(item => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'ocean-decor-item');
+      svg.style.left = item.x;
+      svg.style.top = item.y;
+      svg.style.width = `${item.size}px`;
+      svg.style.height = `${item.size}px`;
+      svg.style.opacity = String(item.op);
+      if (!reducedMotion) {
+        svg.style.animation = `${item.anim} ${item.dur}s ease-in-out ${item.delay}s infinite alternate`;
+      }
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', `#${item.id}`);
+      use.setAttribute('href', `#${item.id}`);
+      svg.appendChild(use);
+      layer.appendChild(svg);
+    });
+
+    sec.insertBefore(layer, sec.firstChild);
   });
+}
+
+function initOffscreenAnimationPause() {
+  const sections = document.querySelectorAll('section[id], footer.site-footer');
+  if (!sections.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+    });
+  }, { rootMargin: '120px 0px 120px 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
 }
 
 // 4. Gallery Category Filter
@@ -138,21 +252,26 @@ function initGalleryFilter() {
       btn.classList.add('active');
 
       const filter = btn.dataset.filter;
+      let visibleIndex = 0;
 
       items.forEach(card => {
         const cat = card.dataset.category;
         if (filter === 'all' || cat === filter) {
+          const delay = (visibleIndex % 8) * 35;
+          visibleIndex++;
           card.style.display = 'block';
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(12px) scale(0.95)';
           setTimeout(() => {
             card.style.opacity = '1';
-            card.style.transform = 'scale(1)';
-          }, 30);
+            card.style.transform = 'translateY(0) scale(1)';
+          }, 25 + delay);
         } else {
           card.style.opacity = '0';
-          card.style.transform = 'scale(0.95)';
+          card.style.transform = 'scale(0.94)';
           setTimeout(() => {
             card.style.display = 'none';
-          }, 250);
+          }, 240);
         }
       });
     });

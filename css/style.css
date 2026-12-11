@@ -157,16 +157,26 @@ header.site-header {
 }
 
 .brand-emblem {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0284c7 0%, #d4af37 100%);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2px;
-  box-shadow: 0 0 15px var(--sacred-gold-glow);
+  padding: 0;
+  box-shadow: 0 4px 12px rgba(18, 60, 120, 0.18);
   position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
 }
 
 .brand-emblem-inner {
@@ -207,6 +217,10 @@ header.site-header {
 }
 
 @media (max-width: 480px) {
+  .brand-emblem {
+    width: 40px;
+    height: 40px;
+  }
   .brand-name {
     font-size: 0.92rem;
   }
@@ -1734,6 +1748,11 @@ footer.site-footer {
   padding: 4rem 1.25rem 6rem 1.25rem;
   position: relative;
   z-index: 2;
+}
+
+footer.site-footer .brand-emblem {
+  width: 58px;
+  height: 58px;
 }
 
 footer.site-footer .brand-name {

@@ -1,11 +1,11 @@
 :root {
-  /* Color Palette inspired by the Yemayá & Obatalá Storefront Ocean Wave Blue (#1b6dc1 - #3c8ce0) */
-  --bg-deep: #1b6dc1;
-  --bg-surface: #155aa5;
-  --bg-card: rgba(12, 48, 96, 0.58);
-  --bg-card-hover: rgba(15, 58, 115, 0.78);
-  --bg-glass: rgba(16, 60, 118, 0.7);
-  --border-glass: rgba(255, 255, 255, 0.25);
+  /* Color Palette inspired by Deep Yemayá Ocean Wave Blue (#0b3260 - #1961ad) */
+  --bg-deep: #0b3260;
+  --bg-surface: #0e3d73;
+  --bg-card: rgba(8, 30, 64, 0.72);
+  --bg-card-hover: rgba(11, 42, 86, 0.88);
+  --bg-glass: rgba(10, 38, 78, 0.78);
+  --border-glass: rgba(125, 211, 252, 0.24);
   --border-glass-hover: rgba(255, 216, 89, 0.65);
   
   --yemaya-blue: #38bdf8;
@@ -49,7 +49,7 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background: linear-gradient(160deg, #1a69bd 0%, #277bd1 40%, #3b8ee2 75%, #195fa9 100%);
+  background: linear-gradient(165deg, #0b3260 0%, #134d8f 38%, #1961ad 70%, #092950 100%);
   background-attachment: fixed;
   color: var(--text-primary);
   line-height: 1.6;
@@ -128,8 +128,8 @@ header.site-header {
   z-index: 100;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  background: rgba(16, 62, 120, 0.85);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(8, 34, 70, 0.88);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.2);
   transition: all var(--transition-normal);
 }
 
@@ -359,7 +359,7 @@ header.site-header {
   width: 100%;
   max-height: calc(100vh - 60px);
   overflow-y: auto;
-  background: rgba(14, 54, 108, 0.97);
+  background: rgba(8, 34, 70, 0.97);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-glass);
   padding: 1.5rem 1.5rem 3rem 1.5rem;
@@ -636,6 +636,18 @@ header.site-header {
   padding: 5rem 1.25rem;
   position: relative;
   z-index: 2;
+  transition: background 0.5s var(--ease-smooth);
+}
+
+.section-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(125, 211, 252, 0.35) 30%, rgba(255, 216, 89, 0.45) 50%, rgba(125, 211, 252, 0.35) 70%, transparent 100%);
+  pointer-events: none;
 }
 
 .section-container {
@@ -946,6 +958,13 @@ header.site-header {
   border: 1px solid var(--border-glass);
   cursor: pointer;
   group: perspective;
+  transition: transform 0.4s var(--ease-smooth), border-color 0.35s ease, box-shadow 0.4s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-glass-hover);
+  box-shadow: 0 14px 32px rgba(5, 20, 44, 0.45), 0 0 18px var(--sacred-gold-glow);
 }
 
 .gallery-card img {
@@ -1297,7 +1316,7 @@ header.site-header {
 
 /* Interactive WhatsApp Consultation Assistant Form */
 .wa-consultation-builder {
-  background: linear-gradient(145deg, rgba(12, 48, 96, 0.84), rgba(16, 64, 124, 0.9));
+  background: linear-gradient(145deg, rgba(8, 30, 64, 0.88), rgba(12, 46, 94, 0.92));
   border: 1px solid var(--border-glass);
   border-radius: 24px;
   padding: 2rem;
@@ -1496,8 +1515,8 @@ header.site-header {
 
 /* Footer */
 footer.site-footer {
-  background: #0d4282;
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  background: #072245;
+  border-top: 1px solid rgba(125, 211, 252, 0.22);
   padding: 4rem 1.25rem 6rem 1.25rem;
   position: relative;
   z-index: 2;

@@ -457,7 +457,18 @@ header.site-header {
 .section-wave-bottom svg {
   display: block;
   width: calc(100% + 2px);
-  height: 48px;
+  height: 58px;
+}
+
+.hero-wave-divider svg path:first-child,
+.section-wave-top svg path:first-child {
+  animation: waveSway 7s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes waveSway {
+  0% { transform: translateX(-8px) translateY(0px); }
+  100% { transform: translateX(8px) translateY(2px); }
 }
 
 /* Tiny Floating Seashells & Cute Transitions */
@@ -471,11 +482,11 @@ header.site-header {
 
 .cute-shell {
   position: absolute;
-  width: 24px;
-  height: 24px;
-  opacity: 0.65;
-  filter: drop-shadow(0 3px 8px rgba(21, 84, 160, 0.14));
-  animation: shellFloat 6.5s ease-in-out infinite alternate;
+  width: 26px;
+  height: 26px;
+  opacity: 0.85;
+  filter: drop-shadow(0 4px 10px rgba(18, 60, 120, 0.24));
+  animation: shellFloat 6s ease-in-out infinite alternate;
 }
 
 .cute-shell.shell-1 { top: 14%; left: 3%; width: 22px; height: 22px; animation-delay: 0s; }
@@ -536,8 +547,8 @@ header.site-header {
 /* Universal Scroll-Reveal & Card Hover Transitions */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(26px) scale(0.97);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translateY(36px) scale(0.94);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
   will-change: opacity, transform;
 }
 
@@ -550,15 +561,28 @@ header.site-header {
 .info-card,
 .review-bubble,
 .mosaic-item {
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease !important;
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease !important;
 }
 
 .feature-box:hover,
 .info-card:hover,
-.review-bubble:hover {
-  transform: translateY(-4px);
-  border-color: var(--yemaya-royal);
-  box-shadow: 0 14px 30px rgba(18, 60, 120, 0.11);
+.review-bubble:hover,
+.mosaic-item:hover {
+  transform: translateY(-7px) scale(1.015);
+  border-color: #1554A0;
+  box-shadow: 0 18px 36px rgba(18, 60, 120, 0.18);
+}
+
+.service-card:hover {
+  transform: translateY(-8px) scale(1.015);
+  border-color: #1554A0;
+  box-shadow: 0 20px 42px rgba(18, 60, 120, 0.2);
+}
+
+.gallery-card:hover {
+  transform: translateY(-7px) scale(1.02);
+  border-color: #1554A0;
+  box-shadow: 0 18px 38px rgba(18, 60, 120, 0.22);
 }
 
 .footer-links a {

@@ -422,7 +422,7 @@ header.site-header {
   z-index: 2;
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(237, 247, 255, 0.55) 52%, rgba(237, 247, 255, 0.1) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(237, 247, 255, 0.45) 45%, rgba(237, 247, 255, 0.05) 100%),
     url('../images_web/hero-waves.webp') bottom center / cover no-repeat;
   background-color: #EDF7FF;
 }
